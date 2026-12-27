@@ -1292,8 +1292,8 @@
       "cross_vendor_confirmation": "Two independent vendors (General Industries Inc., ProTank) confirm the carbon-steel-passivation point at 93-98%; a third (Carver Pump) independently confirms Alloy 20 for the pump side, consistent with the pre-existing sulfuric-acid-98plus-material-selection rule."
     },
     {
-      "id": "ferric-chloride-sulfate-frp-incompatible",
-      "confidence": "confirmed",
+      "id": "ferric-chloride-sulfate-tank-material",
+      "confidence": "single-vendor",
       "trigger_keywords": [
         "ferric chloride",
         "ferric sulfate",
@@ -1304,18 +1304,18 @@
       "avoid": {
         "category": "Tank",
         "subtype_keywords": [
-          "FRP",
-          "fiberglass"
+          "FRP with no resin or corrosion barrier named",
+          "general-purpose FRP"
         ]
       },
       "recommend": {
         "manufacturer": "Poly Processing",
-        "product_line": "XLPE tanks, IMFO / SAFE-Tank systems",
+        "product_line": "XLPE tanks, IMFO / SAFE-Tank systems. Alternative: FRP with a named vinyl ester resin and a full corrosion barrier",
         "category": "Tank"
       },
-      "rationale": "Poly Processing's own literature (chemical-storage ferrics page, blog, and Tank_Specs.pdf) explicitly warns FRP is NOT suitable for ferric chloride \u2014 it acts as an etching medium on FRP resin \u2014 a real differentiator against generic FRP marketing that treats it as a universal corrosion-resistant material. Published concentration limits: Ferric Chloride <=50%, Ferric Sulfate <=60% (also lists Ferrous Chloride and Ferrous Sulfate as compatible at similar limits). Recommended system: XLPE resin, specific gravity 1.65 rating, PVC fittings, EPDM gaskets, titanium bolts, IMFO (true-bottom drain handles settling/sludge), heat pads/insulation (ferrics often delivered at elevated temperature, testing tank expansion/contraction), mixing system (prevents separation), scrubber if vented outdoors (ferric fumes can defoliate surrounding vegetation). On the pump/metering side, Grundfos's own SMART Digital / DDA chemical-resistance table lists ferric chloride and ferric sulfate as dosable at SATURATED concentration with PP dosing heads and FKM (Viton) gaskets, including a 'Slow Mode' specifically for high-viscosity coagulants. March Pump's own application page names 13 specific mag-drive sealless centrifugal models rated for ferric chloride transfer/recirculation duty (PP for smaller models, Kynar/PVDF and Ryton for larger) \u2014 a distinct equipment category (transfer, not metering) from the Grundfos/ProMinent dosing-pump slot.",
-      "source": "data/vendor-sources/poly-processing-chemical-storage.md",
-      "cross_vendor_confirmation": "Grundfos (metering pump materials, saturated-concentration rating) and March Pump (mag-drive transfer pump models) independently confirm compatible wetted materials on the pump side; no second tank vendor yet confirms the FRP-incompatibility/concentration-limit finding \u2014 flag for cross-vendor confirmation if a future capture surfaces matching tank-material detail."
+      "rationale": "Two valid tank choices, and the makers disagree. Poly Processing, which makes XLPE tanks, says FRP is not suitable for ferric chloride because it etches the resin. INEOS, which makes Derakane vinyl ester resin, calls FRP the material of choice for ferric chloride in wastewater treatment and rates its standard bisphenol-A epoxy vinyl ester to 212 F (100 C), with one C-glass veil and a 100 mil corrosion barrier. The Derakane chemical resistance guide lists ferric chloride and ferric sulfate to 210 F. The risk is a general-purpose FRP tank with no resin named, not FRP itself. For XLPE, Poly Processing's published limits and system follow. Published concentration limits: Ferric Chloride <=50%, Ferric Sulfate <=60% (also lists Ferrous Chloride and Ferrous Sulfate as compatible at similar limits). Recommended system: XLPE resin, specific gravity 1.65 rating, PVC fittings, EPDM gaskets, titanium bolts, IMFO (true-bottom drain handles settling/sludge), heat pads/insulation (ferrics often delivered at elevated temperature, testing tank expansion/contraction), mixing system (prevents separation), scrubber if vented outdoors (ferric fumes can defoliate surrounding vegetation). On the pump/metering side, Grundfos's own SMART Digital / DDA chemical-resistance table lists ferric chloride and ferric sulfate as dosable at SATURATED concentration with PP dosing heads and FKM (Viton) gaskets, including a 'Slow Mode' specifically for high-viscosity coagulants. March Pump's own application page names 13 specific mag-drive sealless centrifugal models rated for ferric chloride transfer/recirculation duty (PP for smaller models, Kynar/PVDF and Ryton for larger) \u2014 a distinct equipment category (transfer, not metering) from the Grundfos/ProMinent dosing-pump slot.",
+      "source": "data/vendor-sources/poly-processing-chemical-storage.md; https://acmanet.org/wp-content/uploads/2024/02/B3-Lambrych-CI-Tech-Day-INEOS-FRP-in-Wastewater-v1-1.pdf; https://beetleplastics.com/wp-content/uploads/2015/07/Derakane_Chem_Guide-Matches-resin-with-chemical-being-stored.pdf",
+      "cross_vendor_confirmation": "Corrected 2026-12-27. An earlier version said FRP was incompatible, from Poly Processing alone. INEOS contradicts that for a vinyl ester laminate. Get the tank maker's written approval for the actual strength and temperature. Grundfos (metering pump materials) and March Pump (mag-drive transfer pumps) cover the pump side."
     },
     {
       "id": "hydrofluoric-acid-ph-sensor-special-glass-required",

@@ -43,7 +43,7 @@ export const GUIDES: GuideSpec[] = [
     tube: ['Ferric Chloride, 43% in w'],
     hydromet: [],
     stages: [],
-    rules: ['ferric-chloride-sulfate-frp-incompatible', 'ferrics-alums-polymers-need-heat-mixing-scrubber'],
+    rules: ['ferric-chloride-sulfate-tank-material', 'ferrics-alums-polymers-need-heat-mixing-scrubber'],
     related: [
       { href: '/chemicals/ferrous-chloride/', label: 'Ferrous Chloride (Flowline chart)' },
       { href: '/chemicals/ferric-hydroxide/', label: 'Ferric Hydroxide (Flowline chart)' },

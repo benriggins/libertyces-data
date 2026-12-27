@@ -26,3 +26,6 @@
 /chemicals/sodium-metalsilicate /chemicals/sodium-metasilicate/ 301
 /chemicals/silicon-oil/ /chemicals/silicone-oil/ 301
 /chemicals/silicon-oil /chemicals/silicone-oil/ 301
+# Ferric rule corrected and renamed 2026-12-27.
+/rules/ferric-chloride-sulfate-frp-incompatible/ /rules/ferric-chloride-sulfate-tank-material/ 301
+/rules/ferric-chloride-sulfate-frp-incompatible /rules/ferric-chloride-sulfate-tank-material/ 301
