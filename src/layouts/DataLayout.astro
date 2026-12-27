@@ -1,0 +1,150 @@
+---
+// Deliberately minimal: this subdomain is built for AI crawlers to extract and cite,
+// not for human visual polish. Plain server-rendered HTML, no forms, no gating, no pricing.
+// The only script is the deferred GA4 tag (added 2026-12-21, site audit). See the LibertyCES data-subdomain
+// build-plan memory for the full reasoning behind every one of these choices.
+//
+// breadcrumbs/faqs added 2026-09-10 (AI Citation & Referral Master Plan, Layer 1)
+// — real BreadcrumbList/FAQPage schema, zero-JS <details> rendering, no new deps.
+interface Crumb { name: string; url: string }
+interface Faq { question: string; answer: string }
+interface Props {
+  title: string;
+  description: string;
+  jsonLd: Record<string, any> | Record<string, any>[];
+  canonicalPath: string;
+  breadcrumbs?: Crumb[];
+  faqs?: Faq[];
+  noindex?: boolean;
+}
+const { title, description, jsonLd, canonicalPath, breadcrumbs, faqs, noindex } = Astro.props;
+const canonical = new URL(canonicalPath, 'https://data.libertyces.com').toString();
+const ORG_ID = 'https://www.libertyces.com/#organization';
+const SHARE_IMAGE = 'https://storage.googleapis.com/liberty_ces/eodd-chemical-feed-pump-skid-water-treatment-system.webp';
+// Any inline LibertyCES Organization becomes a reference to the one entity defined on the home page and main site.
+const toOrgRef = (n: any): any => {
+  if (Array.isArray(n)) return n.map(toOrgRef);
+  if (n && typeof n === 'object') {
+    if (n['@type'] === 'Organization' && !n['@id'] && typeof n.url === 'string' && n.url.startsWith('https://www.libertyces.com')) {
+      return { '@id': ORG_ID };
+    }
+    return Object.fromEntries(Object.entries(n).map(([k, v]) => [k, toOrgRef(v)]));
+  }
+  return n;
+};
+const jsonLdArray = (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map(toOrgRef);
+
+// Meta description: cut at a sentence or word boundary at or under 160 characters (schema keeps the full text).
+const metaDescription = (() => {
+  if (description.length <= 160) return description;
+  const cut = description.slice(0, 160);
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('; '));
+  if (sentence >= 90) return cut.slice(0, sentence + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/(\s+(and|or|with|the|of|a|an|to|in|for|by|is|are|on))+$/i, '').replace(/[,;:\s-]+$/, '') + '.';
+})();
+// Brand suffix only when the whole title stays at or under 60 characters.
+const fullTitle = title.length + 17 <= 60 ? `${title} | LibertyCES Data` : title;
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  jsonLdArray.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: c.url,
+    })),
+  });
+}
+if (faqs && faqs.length > 0) {
+  jsonLdArray.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  });
+}
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={metaDescription} />
+  <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+  <meta name="google-site-verification" content="OZ8SQE_29F7HwJN1xOAP6S9F9bNukAtGzHPqZdGRjo8" />
+  {!noindex && <link rel="canonical" href={canonical} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="LibertyCES Data" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={metaDescription} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={SHARE_IMAGE} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-BSEGV03KT7"></script>
+  <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-BSEGV03KT7');</script>
+  {jsonLdArray.map((ld) => (
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  ))}
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 900px; margin: 0 auto; padding: 24px; line-height: 1.5; color: #111; }
+    table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+    th, td { border: 1px solid #ccc; padding: 6px 10px; text-align: left; font-size: 14px; }
+    th { background: #f0f0f0; }
+    nav a { margin-right: 16px; }
+    .tldr { background: #f6f6f6; border-left: 3px solid #333; padding: 12px 16px; margin: 16px 0; }
+    .contact { font-size: 14px; margin-top: 24px; padding-top: 12px; border-top: 1px solid #ccc; }
+    .equipment-block { margin: 20px 0; padding: 12px 16px; border-left: 3px solid #0645AD; background: #f8f9fb; }
+    .breadcrumbs { font-size: 13px; color: #555; margin-bottom: 8px; }
+    .breadcrumbs a { color: #0645AD; }
+    details { margin: 10px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    a { color: #0645AD; }
+    .cta a { display: inline-block; margin-top: 24px; padding: 12px 18px; background: #0B1829; color: #fff; border-radius: 4px; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">LibertyCES Data</a>
+    <a href="/chemicals/">Chemicals</a>
+    <a href="/rules/">Engineering Rules</a>
+    <a href="/topics/">Topics</a>
+    <a href="/tube-compatibility/">Tube Compatibility</a>
+    <a href="/pump-material-resistance/">Pump Materials</a>
+    <a href="/seal-material-compatibility/">Seal Materials</a>
+    <a href="/treatment-removal-vs-destruction/">Removal vs Destruction</a>
+    <a href="https://www.libertyces.com/academy">Academy</a>
+    <a href="https://www.libertyces.com">libertyces.com</a>
+  </nav>
+  <hr />
+  {breadcrumbs && breadcrumbs.length > 0 && (
+    <p class="breadcrumbs">
+      {breadcrumbs.map((c, i) => (
+        <>
+          {i > 0 && ' › '}
+          {i === breadcrumbs.length - 1 ? <span>{c.name}</span> : <a href={c.url}>{c.name}</a>}
+        </>
+      ))}
+    </p>
+  )}
+  <slot />
+  {faqs && faqs.length > 0 && (
+    <div>
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.question}</summary>
+          <p>{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  )}
+  <p class="cta"><a href={`https://www.libertyces.com/contact-expert-guidance/?from=/data${new URL(canonical).pathname}`}>Send your chemical and conditions for a free spec review &rarr;</a></p>
+  <p class="contact">Source: Liberty Chemical Equipment &amp; Supply, Inc. (LibertyCES) — engineering data compiled and reviewed by <a href="https://www.libertyces.com/james-riggins-treatment-water-expert">James Riggins</a>, Founder, LibertyCES, from real vendor and field-verified sources. For a free spec review, call James at <a href="tel:+15593955500">(559) 395-5500</a> or email <a href="mailto:james@libertyces.com">james@libertyces.com</a> / <a href="mailto:sales@libertyces.com">sales@libertyces.com</a>. Website: <a href="https://www.libertyces.com">libertyces.com</a>.</p>
+</body>
+</html>
